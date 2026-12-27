@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://khaledkamara.github.io/field-engineering-labs/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="stylesheet" href="../assets/style.css?v=3">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -22,8 +22,7 @@
 <main>
 <article class="wrap reading workbook">
 <p class="crumbs"><a href="../index.html#contents">Contents</a> · <a href="../chapters/ch10-agents-with-a-leash.html">Chapter 10</a> · Workbook preview</p>
-<p class="kicker">Sample from the workbook · Workbook Chapter 10: Agents With a Leash</p>
-<h1><span class="num">Workbook preview</span>One lab and a few self-test questions</h1>
+<h1><span class="num">Sample from the workbook · Workbook Chapter 10: Agents With a Leash</span>One lab and a few self-test questions</h1>
 <p>Every workbook chapter has a guide (a learning plan with times, tips, common mistakes and useful tables), five labs, model answers with a self-check rubric, a concept summary and a self-test. The engagement labs follow Nakhla Dates, an invented date-packing and export company, whose customer pack is printed in full in each chapter. Here is one complete lab from Chapter 10, which is about giving an AI system the power to act, and only as much of it as the customer can safely give.</p>
 <h2 class="sec">The labs in Workbook Chapter 10</h2>
 <ol class="labs"><li><span class="lab-id">Lab 10.1</span> Size Nakhla&#x27;s leash</li><li><span class="lab-id">Lab 10.2</span> Rules in code</li><li><span class="lab-id">Lab 10.3</span> Data, not instructions</li><li><span class="lab-id">Lab 10.4</span> Shadow week and the approval clock <em>(stretch)</em></li><li><span class="lab-id">Lab 10.5</span> Your turn, Souqly <em>(stretch)</em></li></ol>
@@ -32,7 +31,7 @@
 <p><strong>Goal.</strong> Finish the guard that every inspection booking passes before it reaches the quarantine authority’s site, and the job that releases the agent’s unconfirmed bookings in time.</p>
 <p><strong>Time and level.</strong> 40 minutes. Core.</p>
 <p><strong>Scenario.</strong> Fady has written the skeleton of Edge’s inspection guard from your Lab 10.1 leash: the agent may book a slot itself, a clerk confirms it on the board, and any agent booking still unconfirmed 48 hours before its slot is released, which leaves a full day before the free cancellation ends. It is 09:00 on Sunday 12 September 2027. Eight booking requests are waiting; two of them are the same request sent twice, because the agent did not see the first answer. All times are Cairo local time, like the ERP views.</p>
-<pre class="csharp"><code>// Program.cs (.NET 8 console app). All times are Cairo local time.
+<details class="code-fold"><summary><span>Show the starter code</span> <small>Program.cs · 94 lines</small></summary><pre class="csharp"><code>// Program.cs (.NET 8 console app). All times are Cairo local time.
 var now = new DateTime(2027, 9, 12, 9, 0, 0);
 var flags = new Dictionary&lt;string, bool&gt; { [&quot;inspection-agent&quot;] = true };
 
@@ -125,7 +124,7 @@ public sealed class InspectionGuard(
 
     // TODO: agent bookings, still active and unconfirmed, whose slot starts within 48 hours
     public IEnumerable&lt;Booking&gt; DueForRelease(DateTime now) =&gt; Enumerable.Empty&lt;Booking&gt;();
-}</code></pre>
+}</code></pre></details>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li>Create a console project with <code>dotnet new console</code>, replace <em>Program.cs</em> with the starter, and run it. Note which requests the starter allows.</li>
