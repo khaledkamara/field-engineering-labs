@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7: Wiring Into Everything · Field Engineering</title>
+<meta name="description" content="Chapter 7 of Field Engineering: Most of an FDE&#x27;s code is wiring. It must not lose things, double them or hurt the systems it touches.">
+<link rel="canonical" href="https://khaledkamara.github.io/field-engineering-labs/chapters/ch07-wiring-into-everything.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 7: Wiring Into Everything · Field Engineering">
+<meta property="og:description" content="Chapter 7 of Field Engineering: Most of an FDE&#x27;s code is wiring. It must not lose things, double them or hurt the systems it touches.">
+<meta property="og:image" content="https://khaledkamara.github.io/field-engineering-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>Field Engineering</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/field-engineering-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part II: Shipping Inside the Customer · ClinicHub</p>
+<h1><span class="num">Chapter 7</span>Wiring Into Everything</h1>
+<section class="hook"><p class="frame-label">The story</p><p>A fax folder, a mailbox and an old hospital interface feed the new referral inbox. Within days the shadow inbox has letters missing, letters twice, and an outage caused by its own retries.</p><blockquote><p>What happened to the letter Shifa says it filed at 11:42?</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><p class="label"><span>01</span>Why it matters</p><h2>Why a forward deployed engineer needs this</h2><p class="why">The customer&#x27;s systems were not built for you, belong to other teams and fail at night. This chapter covers the integrations an FDE meets, storing everything before processing it, idempotency both ways, retries with backoff and budgets, rate limits, machine identities, file drops, reconciliation, and apologising to a partner when your code hurt them.</p></section>
+<section><p class="label"><span>02</span>What it covers</p><h2>What the chapter covers</h2><ul class="topics"><li>The doors an FDE meets</li><li>Store first, then process: the durable inbox</li><li>Idempotency, on the way in and on the way out</li><li>Retries done right</li><li>Rate limits and circuit breakers</li><li>Identities for machines</li><li>Webhooks: verify, expect disorder, allow replay</li><li>File drops</li><li>Reconciliation and dead letters</li><li>Logs you can follow</li><li>Apologising to a partner, and agreeing limits</li></ul><p class="rw"><span>Real-world story</span> The retries that could not back off: AWS, December 2021</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-7.5.png" alt="Retries, rate limit and circuit breaker on the Shifa adapter" loading="lazy"><figcaption>Figure 7.5: Retries, rate limit and circuit breaker on the Shifa adapter. One of the book's 130 diagrams.</figcaption></figure>
+<section><p class="label"><span>03</span>Practise it</p><h2>Do the work</h2><p>Workbook Chapter 7: Wiring Into Everything has a learning plan, a customer pack printed in full, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 7.1</span> Wire Nakhla&#x27;s four doors</li><li><span class="lab-id">Lab 7.2</span> Twice is once</li><li><span class="lab-id">Lab 7.3</span> Pace it</li><li><span class="lab-id">Lab 7.4</span> Half a file and a second send <em>(stretch)</em></li><li><span class="lab-id">Lab 7.5</span> Your turn, Souqly <em>(stretch)</em></li></ol><h3>Starter code in the labs repository</h3><ul class="code-labs"><li><strong>Lab 7.2 Twice is once</strong>: Store first, apply each status once.<br><span class="langs"><a href="https://github.com/khaledkamara/field-engineering-labs/tree/main/C%23/Ch07-Lab7.2-Twice-Is-Once">C#</a></span></li><li><strong>Lab 7.3 Pace it</strong>: Limits, retries, a breaker and windows.<br><span class="langs"><a href="https://github.com/khaledkamara/field-engineering-labs/tree/main/C%23/Ch07-Lab7.3-Pace-It">C#</a></span></li><li><strong>Lab 7.4 Half a file and a second send</strong>: A file drop that is safe to retry.<br><span class="langs"><a href="https://github.com/khaledkamara/field-engineering-labs/tree/main/C%23/Ch07-Lab7.4-Half-A-File">C#</a></span></li></ul></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="Field Engineering, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="Field Engineering: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole engagement in the book, then do the work yourself with the matching workbook chapter, its customer pack and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="ch06-the-data-is-lying.html"><small>Previous</small>Chapter 6 · The Data Is Lying</a><a class="next" href="ch08-teach-it-our-policies.html"><small>Next</small>Chapter 8 · Teach It Our Policies</a></nav></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>Field Engineering</strong> and <strong>Field Engineering: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/field-engineering-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>Rasikh AI, Anfoushi Freight, ClinicHub, the Masaken Authority, Nakhla Dates, their people and their numbers are invented for the book. The real-world stories are told from public sources.</p>
+</div></footer>
+</body>
+</html>

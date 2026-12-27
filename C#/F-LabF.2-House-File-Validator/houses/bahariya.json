@@ -1,0 +1,10 @@
+{
+  "house_code": "BAH",
+  "quarantine": { "booking_channel": "email", "lead_hours": 72, "confirmation": "email", "results": "paper_scan" },
+  "link_profile": "intermittent",
+  "laptop_id": "BAH-LT1",
+  "shift_start": "07:00",
+  "champion_staff_no": "N0702",
+  "parser_override": "bah-3",
+  "owners": { "quarantine": "N0107", "link": "N0031", "house": "N0702" }
+}

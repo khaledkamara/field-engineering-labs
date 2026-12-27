@@ -1,0 +1,8 @@
+{
+  "house_code": "KHA",
+  "quarantine": { "booking_channel": "email", "lead_hours": 72, "confirmation": "phone_entry", "results": "weekly_sheet_email" },
+  "link_profile": "slow_intermittent",
+  "laptop_id": "KHA-LT1",
+  "shift_start": "06:00",
+  "owners": { "quarantine": "N0107", "link": "R0007", "house": "N0718" }
+}

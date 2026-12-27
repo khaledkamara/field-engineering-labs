@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 sample · Field Engineering</title>
+<meta name="description" content="Read the opening pages of Chapter 1 of Field Engineering: The Engineer Who Left the Building.">
+<link rel="canonical" href="https://khaledkamara.github.io/field-engineering-labs/preview/chapter-1-sample.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 1 sample · Field Engineering">
+<meta property="og:description" content="Read the opening pages of Chapter 1 of Field Engineering: The Engineer Who Left the Building.">
+<meta property="og:image" content="https://khaledkamara.github.io/field-engineering-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>Field Engineering</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html" aria-current="page">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/field-engineering-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap reading">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · <a href="../chapters/ch01-the-engineer-who-left-the-building.html">Chapter 1</a> · Sample</p>
+<p class="kicker">Sample from the book</p>
+<h1><span class="num">Chapter 1</span>The Engineer Who Left the Building</h1>
+<p class="muted">The opening pages of Chapter 1: the story and the first two attempts. Everyone at Rasikh AI and Anfoushi Freight is invented.</p>
+<div class="prose"><h2 class="sec" id="the-email-on-sunday-morning">The email on Sunday morning</h2>
+<p><em>Rasikh AI story (invented)</em></p>
+<p>The email arrived at 8:12 on a Sunday morning, which in Cairo is the first hour of the working week. It was four lines long.</p>
+<p>“Dear Sherif, we have reviewed the pilot with our operations team. Usage has fallen to almost nothing and we do not see the value we were promised. Unless something changes, we will recommend at the steering meeting on the 28th that the pilot is not extended. Regards, Amr Saber, Operations Director, Anfoushi Freight.”</p>
+<p>Sherif, Rasikh AI’s account executive for the Alexandria region, read it twice in the car park and forwarded it to Omar, the CTO, with one word: “Help.”</p>
+<p>Rasikh AI was an invented forty-person startup with offices on the second floor of a building in New Cairo, between a dentist and a company that sold solar panels. It sold a platform for what its website called “AI operations”: it could read documents, scanned or digital, in Arabic and English; it could search across a company’s knowledge, wherever it lived; and it could run small agents that took actions in a customer’s other systems. Laila, the CEO, had founded it three years earlier with Omar. It had nine paying customers, about $1.1 million in yearly recurring revenue, and a product that fitted every one of those customers about halfway.</p>
+<p>Anfoushi Freight was one of the nine, and it was not yet paying very much. It was an invented freight forwarding and customs clearance company in Alexandria, with about six hundred staff, offices beside the port and a fifteen-year-old system at the centre of everything it did. Four months earlier Sherif had sold it a six-month pilot for $60,000. The proposal, which Sherif had written and Omar had approved without reading closely, promised “an AI assistant that answers any question about any shipment, in Arabic or English, in seconds”. If the pilot went well, the next step was a yearly contract that Sherif had already put in Rasikh’s forecast at $240,000. That was more than a fifth of everything the company earned.</p>
+<p>Omar called Nour into his office at ten.</p>
+<p>Nour was a backend developer with six years of C# behind her, the last two at Rasikh on the team that built the platform’s document ingestion: the part that took PDFs, scans and spreadsheets and turned them into text and structure that the rest of the platform could search. She was, by every measure her team used, very good. Her pull requests were small and well tested. She knew the ingestion pipeline better than anyone. She had never met a Rasikh customer.</p>
+<p>“Anfoushi is going to cancel,” Omar said, and turned his screen so that she could read the email. “And they’re not the only one. Four of our nine customers are in a pilot that is going nowhere. The product works in our demos. It doesn’t work in their buildings. Laila and I talked last night. We’re going to start a field team: engineers who go to the customer, sit with them, and make the thing work there. I want you to be the first one.”</p>
+<p>“I don’t know anything about freight,” Nour said.</p>
+<p>“Nobody here does. That’s the problem.”</p>
+<h2 class="sec" id="attempt-1-fix-the-tickets">Attempt 1: fix the tickets</h2>
+<p>Nour did what a good developer does with a failing system. She asked for the bug reports.</p>
+<p>There were thirty-one of them, collected by Sherif over four months in a shared spreadsheet called “Anfoushi feedback”. Most were about wrong answers. A clerk had asked for the arrival date of a container and the assistant had given the date from an older booking. Someone had asked, in Arabic, which shipments were waiting for customs release, and the assistant had answered in English with a list of four shipments that had been released a month earlier. Several reports just said “wrong” or “doesn’t understand”.</p>
+<p>She traced each one back through the platform. The pilot had been set up the way Rasikh set up every pilot. Anfoushi’s IT team exported shipment documents from their system as PDFs once a night, about two thousand of them, and dropped them in a shared folder. Rasikh’s ingestion pipeline, her own code, read them, split them into passages and indexed them. A chat window on top of the index answered questions by finding the passages that looked most relevant and asking a language model to write an answer from them. Figure 1.1 shows the arrangement, and the part of Anfoushi’s work it never touched.</p>
+<figure>
+<img src="../assets/img/figures/fig-1.1.png" alt="Figure 1.1: How the pilot was set up, and where the work happened" />
+<figcaption aria-hidden="true">Figure 1.1: How the pilot was set up, and where the work happened</figcaption>
+</figure>
+<p>The causes were not hard to find. The nightly export included every version of a booking, so old dates sat in the index beside new ones, and nothing told the assistant which one was current. Arabic questions were matched against documents that were mostly in English. Status fields like “released” were in a table at the bottom of each PDF that the ingestion pipeline flattened into a single line of text.</p>
+<p>She fixed them over two weeks, working from Cairo. She added a filter that kept only the latest version of each document. She tuned the search to translate Arabic questions before matching. She rewrote the part of the pipeline that read tables. She built a test set from the thirty-one reports, and at the end of the second week twenty-seven of the thirty-one questions came back with the right answer. She was proud of that number. Sherif emailed Amr to say that a new version was live.</p>
+<p>Usage did not move. In the week after the release, two people at Anfoushi opened the assistant. One of them asked it what the weather would be in Alexandria.</p>
+<p>Sherif arranged a call. Amr joined it from his car, and he was polite in the way that people are polite when they have already decided.</p>
+<p>“I’m sure it’s better,” he said. “But my people don’t need to ask a computer where a container is. They can see that in the system. They know where the containers are.” A pause. “You fixed the thing we never needed.”</p>
+<blockquote>
+<p><strong>Field notebook (Nour)</strong></p>
+<p>I treated this like a bug queue, and the bug queue was not the problem. Every one of the thirty-one reports was real, and every fix was correct, and none of it mattered, because the reports were written by people trying a tool that had nothing to do with their day. A clerk who asks for the weather is not reporting a bug. She is telling us she has nothing else to ask.</p>
+<p>I have never seen the place where this software is supposed to be used. I don’t know what Anfoushi’s people do all day, what they look at when they arrive in the morning, or what makes them stay late. I know our pipeline. I don’t know their work.</p>
+<p>The options as I see them:</p>
+<ol type="1">
+<li>Keep improving the assistant from here and ask Sherif to push for more usage. Cheap. Probably what we did for four months.</li>
+<li>Go to Alexandria, watch, and come back with a proper diagnosis of what they need.</li>
+<li>Go to Alexandria and stay until something is working. I don’t know what that would look like yet.</li>
+</ol>
+</blockquote>
+<p>Omar chose the second option, because it was the one he could explain to Laila.</p>
+<blockquote>
+<p><strong>Decision note 1</strong></p>
+<p><strong>Decision:</strong> Nour spends the next two weeks at Anfoushi Freight’s offices in Alexandria to understand how the operations team works and why the pilot is not used. She reports back with a diagnosis and a recommendation before the steering meeting.</p>
+<p><strong>Why:</strong> Two weeks of fixes from Cairo raised the assistant’s accuracy on the reported questions from roughly half to twenty-seven out of thirty-one, and usage did not change. The problem is not inside the product, so it cannot be found from inside the product team.</p>
+<p><strong>Cost:</strong> Two weeks of Nour away from the ingestion team, which loses its strongest developer during a release. Travel and a hotel near the port. The ingestion release slips by a week.</p>
+</blockquote>
+<h2 class="sec" id="attempt-2-the-assessment">Attempt 2: the assessment</h2>
+<p>Anfoushi’s head office was a six-storey building on a street that ran down to the port, with a view of cranes from the upper floors and a reception desk where visitors left their identity cards. Amr gave Nour a desk in a meeting room on the fourth floor, beside the operations department, and introduced her to the people she would need.</p>
+<p>Hoda, the IT manager, gave her a visitor’s network login that reached the internet and nothing else, and a printed copy of the company’s IT policy, forty pages long. Reem, who led the team that dealt with shipments that had gone wrong, showed her the shared mailbox her team worked from and the spreadsheet they used to keep track. Mahmoud, a senior customs clerk who had been at the company for twenty years, explained the system that everyone called <em>Al-Nizam</em>, “the system”, in the tone people use for an elderly relative. It had been built in 2010 by a local software house that no longer existed, on a Windows desktop application and a SQL Server database, and every shipment, invoice and customs declaration the company had handled since then was in it.</p>
+<p>Nour spent the two weeks interviewing. She talked to Amr about the business, to Hoda about the systems, to the heads of customs, finance, sales and the warehouse about their departments, and to a dozen clerks about their work. She took careful notes. She drew the flow of a shipment from booking to delivery across three whiteboards. In the evenings, in a hotel room with a view of a car park, she wrote it all up.</p>
+<p>The document she sent to Amr and Omar at the end of the second week was thirty-two pages long. It was, Omar said later, the best analysis of a customer anyone at Rasikh had ever written. It described Anfoushi’s operations, its systems, its pain points and twelve opportunities for the platform, ranked by value and effort. It recommended a phased programme: first improve the assistant’s data feed, then add document reading for customs papers, then build an agent that could draft replies to customers. It ended with a plan of six months and a list of things Anfoushi would need to provide.</p>
+<p>Amr read it on a Saturday and asked for a meeting on Monday. He brought Hoda.</p>
+<p>“This is very good,” he said, and Nour could hear the next word coming. “But I have seen documents like this before. The company that sold us Al-Nizam’s upgrade wrote one. The consultants the board hired in 2019 wrote one. They were very good too.” He put his hand flat on the printout. “In three weeks I have to tell my managing director whether to keep paying you. I can’t show him a document. What will be working, in my building, that wasn’t working before?”</p>
+<p>Hoda said nothing at all, which Nour would learn was worse.</p>
+<blockquote>
+<p><strong>Field notebook (Nour)</strong></p>
+<p>I did the second option well, and it was still the wrong option. A diagnosis is what a consultant delivers: here is what is wrong, here is what you should do, goodbye. Amr already has a drawer full of those. What he does not have is anyone who will stay and make one of those recommendations real, on his systems, with his people, and be responsible if it does not work.</p>
+<p>And I have been writing about his team instead of working for it. Reem showed me her mailbox on the first day. It had 214 unread emails, every one of them about a shipment with a problem. I wrote that down as “pain point 3”. I did not ask what it would take to make it 20.</p>
+<p>What I want to do now is the third option, the one I could not describe two weeks ago: pick the one problem that matters most to Amr, take responsibility for the result, write the code here, on Anfoushi’s systems, and stay until it works. That is a different job from the one I was hired for. It is also, I think, the job Omar meant.</p>
+</blockquote>
+<p>Nour asked Omar for a call that evening. She told him she did not want to go back to Cairo with a recommendation. She wanted to stay, three days a week, until the steering meeting and beyond it if the pilot survived, and she wanted to be measured on whether Anfoushi’s people used what she built, not on whether her code was elegant. She wanted the right to change the scope of the pilot with Amr directly, without going through Sherif for every decision. And she wanted Dina, the head of product, to read a short note from her every Thursday about what she had learned, because some of what she was seeing at Anfoushi would be true at the other three stalled pilots too.</p>
+<p>Omar was quiet for a while. “That’s not a developer,” he said. “That’s something else.”</p>
+<p>“It’s what you said on the first day,” Nour said. “An engineer who goes to the customer and makes the thing work there.”</p>
+</div>
+<div class="to-be-continued"><p><strong>The sample ends here.</strong> In Attempt 3, Nour stops fixing tickets from Cairo and stops writing assessments. Rasikh creates a new role, she moves to a desk on Anfoushi's operations floor, and the pilot is reset around one problem and one number agreed before any code. Then the chapter shows what a forward deployed engineer is, how the role differs from the roles next door, the two customers every FDE serves, and how Palantir drew the line between its two kinds of engineer.</p></div>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="Field Engineering, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="Field Engineering: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole engagement in the book, then do the work yourself with the matching workbook chapter, its customer pack and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>Field Engineering</strong> and <strong>Field Engineering: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/field-engineering-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>Rasikh AI, Anfoushi Freight, ClinicHub, the Masaken Authority, Nakhla Dates, their people and their numbers are invented for the book. The real-world stories are told from public sources.</p>
+</div></footer>
+</body>
+</html>
