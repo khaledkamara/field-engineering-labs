@@ -155,10 +155,10 @@ code{font-family:var(--mono);font-size:.92em}
 .site-footer strong{color:#F5F5F2}
 /* Stronger contrast for the covers (27 Dec): a lit slate panel behind them, so the dark cover no longer melts
    into the dark hero, and a bright edge on each cover. */
-.hero-covers{background:radial-gradient(ellipse at 50% 38%,#55688F 0%,#36405A 48%,#262C38 100%);border:1.5px dashed #8A93A6;border-radius:8px;padding:34px 24px}
+.hero-covers{background:radial-gradient(ellipse at 50% 38%,#7389B8 0%,#46526F 50%,#2C3341 100%);border:1.5px dashed #8A93A6;border-radius:8px;padding:34px 24px}
 .hero-covers::before{display:none}
 .hero-covers img{border:1px solid #C9D6FF;box-shadow:0 0 0 1px rgba(201,214,255,.35),0 0 28px rgba(91,140,255,.55),0 24px 48px rgba(0,0,0,.6)}
-.cta-covers{background:radial-gradient(ellipse at 50% 40%,#55688F 0%,#36405A 55%,#262C38 100%)}
+.cta-covers{background:radial-gradient(ellipse at 50% 40%,#7389B8 0%,#46526F 55%,#2C3341 100%)}
 .cta-covers img{border:1px solid #C9D6FF;box-shadow:0 0 0 1px rgba(201,214,255,.35),0 0 14px rgba(91,140,255,.5),0 10px 20px rgba(0,0,0,.5)}
 
 @media (max-width:820px){.boundary{padding:28px 18px 18px}}
