@@ -1,0 +1,9 @@
+{
+  "house_code": "SIW",
+  "quarantine": { "booking_channel": "email", "lead_hours": 72, "confirmation": "email", "results": "email_pdf_list" },
+  "link_profile": "strong",
+  "laptop_id": "SIW-LT1",
+  "shift_start": "07:00",
+  "champion_staff_no": "N0412",
+  "owners": { "quarantine": "N0107", "link": "N0031", "house": "N0390" }
+}

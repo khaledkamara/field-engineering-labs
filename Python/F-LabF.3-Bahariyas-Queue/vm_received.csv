@@ -1,0 +1,14 @@
+idempotency_key,received_at,result
+BAH:L1041:9f3a,2028-10-16 11:26:04,accepted
+BAH:L1042:22c1,2028-10-16 11:26:06,accepted
+BAH:L1043:7b0e,2028-10-16 11:26:09,accepted
+BAH:L1044:e4d9,2028-10-16 11:26:15,accepted
+BAH:L1044:e4d9,2028-10-16 11:27:40,already_have
+BAH:L1045:51aa,2028-10-16 11:27:42,accepted
+BAH:L1046:0c7f,2028-10-16 11:27:45,accepted
+BAH:L1047:93be,2028-10-16 11:27:47,accepted
+BAH:L1048:6d02,2028-10-16 11:27:50,accepted
+BAH:L1048:6d02,2028-10-16 11:29:02,already_have
+BAH:L1049:b815,2028-10-16 11:29:04,accepted
+BAH:L1050:3fe6,2028-10-16 11:29:07,accepted
+BAH:L1051:a771,2028-10-16 11:29:09,rejected:net_weight_missing

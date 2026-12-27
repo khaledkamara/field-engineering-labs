@@ -1,0 +1,27 @@
+ship_ref,buyer,dest,extra_docs,booked,docs_complete,dispatched,amended_after_dispatch,cutoff_missed,status,notes
+NK-2122,B03,SA Jeddah,-,2026-10-11 09:20,2026-10-14 13:05,2026-10-15,N,N,closed,
+NK-2125,B11,DE Hamburg,health,2026-10-11 11:45,2026-10-18 10:30,2026-10-19,Y,N,closed,health cert reissued: wrong lot no.
+NK-2131,B07,ID Surabaya,halal,2026-10-12 08:10,2026-10-17 16:40,2026-10-18,Y (2),N,closed,halal weight not = invoice; COO consignee
+NK-2134,B01,AE Jebel Ali,-,2026-10-12 10:00,2026-10-13 15:30,2026-10-14,N,N,closed,
+NK-2140,B19,NL Rotterdam,buyer form,2026-10-13 12:15,,,,,open,see new line
+NK-2140,B19,NL Rotterdam,buyer form,2026-10-13 12:15,2026-10-19 09:00,2026-10-20,N,Y,closed,phyto late: missed Sat vessel
+NK-2149,B05,KW Shuwaikh,-,2026-10-14 09:40,2026-10-17 11:20,2026-10-18,n,N,closed,
+NK-2158,B22,MY Port Klang,halal + buyer form,2026-10-15 13:30,2026-10-21 10:10,2026-10-22,yes,N,closed,buyer form v2
+NK-2183,B03,SA Jeddah,-,2026-10-18 08:50,2026-10-20 14:00,2026-10-21,N,N,closed,OK RG
+NK-2191,B14,FR Marseille,health,2026-10-19 10:30,,,,,cancelled,buyer cancelled
+NK-2200,B09,QA Hamad,-,2026-10-20 09:15,2026-10-24 12:45,2026-10-25,N,N,closed,
+NK-2216,B11,DE Hamburg,health,2026-10-22 11:00,2026-10-27 15:20,2026-10-28,N,N,closed,
+NK-2243,B26,IT Genoa,-,2026-10-25 10:05,2026-11-01 09:30,2026-11-02,Y,Y,closed,COO amended: consignee changed by sales
+NK-2260,B07,ID Surabaya,halal,2026-10-27 08:30,2026-10-31 13:10,2026-11-01,N,N,closed,
+NK-2303,B01,AE Jebel Ali,-,2026-11-01 09:45,2026-11-03 11:00,2026-11-04,N,N,closed,
+NK-2313,B16,ES Valencia,-,03/11/2026 12:30,2026-11-07 10:15,2026-11-08,N,N,closed,
+NK-2319,B05,KW Shuwaikh,-,2026-11-05 10:20,2026-11-09 16:00,2026-11-10,N,N,closed,
+NK-2352,B22,MY Port Klang,halal,2026-11-09 09:00,2026-11-16 12:30,2026-11-17,Y,N,closed,halal reissued
+NK-2361,B12,OM Sohar,-,2026-11-10 11:10,2026-11-12 15:45,2026-11-13,N,N,closed,
+NK-2378,B19,NL Rotterdam,buyer form,2026-11-12 08:40,2026-11-18 14:20,2026-11-19,N,N,closed,
+NK-2404,B03,SA Jeddah,-,2026-11-15 09:30,2026-11-19 10:00,2026-11-20,N,N,closed,
+NK-2412,B19,NL Rotterdam,buyer form,2026-11-16 10:15,2026-11-22 11:30,2026-11-23,N,,closed,phyto after inspection 20/11
+NK-2430,B08,BE Antwerp,health,2026-11-18 13:00,2026-11-23 09:40,2026-11-24,Y,N,closed,health cert date wrong
+NK-2464,B02,BH Khalifa Bin Salman,-,2026-11-22 09:10,2026-11-25 12:00,2026-11-26,N,N,closed,
+NK-2524,B07,ID Surabaya,halal,2026-11-29 08:20,,,,,open,waiting halal
+NK-2541,B10,SA Dammam,-,2026-12-01 10:40,2026-12-03 09:15,2026-12-04,N,N,closed,

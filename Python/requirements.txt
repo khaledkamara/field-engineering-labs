@@ -1,0 +1,3 @@
+# Only Lab 6.2 needs anything outside the standard library.
+pandas>=2.0
+tzdata; sys_platform == "win32"   # zoneinfo needs it on Windows

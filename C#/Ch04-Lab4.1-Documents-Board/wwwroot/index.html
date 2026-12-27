@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Nakhla documents board (prototype)</title>
+<style>td{border:1px solid #ccc;padding:4px} .received{background:#cec} .missing{background:#ecc}
+.amend,.check{background:#fd8} textarea{width:30rem;height:4rem}</style></head>
+<body>
+<h2>Documents board (prototype: every record is synthetic)</h2>
+Clerk: <input id="clerk" value="Abeer">
+<button onclick="post('/inbox/all')">All messages</button>
+<table id="board"></table><h3>Check, drafts and done</h3><table id="items"></table>
+<script>
+const $ = id => document.getElementById(id);
+async function post(url, body) {
+  await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body ?? {})});
+  load();
+}
+const confirmItem = (i, kind) => post(`/items/${i.msgId}/confirm`, {clerk: $('clerk').value, shipment: $('s-' + i.msgId).value, kind});
+const send = i => post(`/items/${i.msgId}/send`, {clerk: $('clerk').value, text: $('d-' + i.msgId).value});
+async function load() {
+  const board = await (await fetch('/board')).json(), items = await (await fetch('/items')).json();
+  $('board').innerHTML = board.map(s => `<tr><td>${s.ref}</td><td>${s.buyer} (${s.country})</td><td>${s.cutoff}</td><td>` +
+    Object.entries(s.docs).map(([d, st]) => `<span class="${st}">${d}</span>`).join(' ') + '</td></tr>').join('');
+  const refs = board.map(s => `<option>${s.ref}</option>`).join('');
+  $('items').innerHTML = items.map((i, n) => `<tr class="${i.state}"><td>${i.msgId} ${i.state}</td>
+    <td>${i.text}</td><td>${i.kind} ${i.doc ?? ''} ${i.ref ?? 'no guess'} (${i.confidence})<br><i>${i.note}</i></td><td>` +
+    (i.state === 'check' ? `<select id="s-${i.msgId}">${refs}</select> <button onclick="confirmItem(items[${n}], items[${n}].kind)">Confirm</button>
+      <button onclick="confirmItem(items[${n}], 'other')">For a person</button>` : '') +
+    (i.state === 'draft' ? `<textarea id="d-${i.msgId}">${i.draft}</textarea><button onclick="send(items[${n}])">Approve and send</button>` : '') +
+    (i.doneBy ? ` by ${i.doneBy}` : '') + '</td></tr>').join('');
+  items.filter(i => i.state === 'check' && i.ref).forEach(i => $('s-' + i.msgId).value = i.ref);
+  window.items = items;
+}
+load();
+</script></body></html>

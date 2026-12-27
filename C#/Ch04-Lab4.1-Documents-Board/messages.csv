@@ -1,0 +1,21 @@
+id,received,from,subject,body,attachment
+m01,16/11 08:02,certificates@chamber.example,Certificate of origin,"Attached certificate of origin no. 77812 for your shipment NK2408.",scan001.pdf
+m02,16/11 08:10,ops@sari-kurma.example,docs?,"Hi Abeer pls update docs status for our PO 55-210, vessel closing soon. Tq",
+m03,16/11 08:14,logistics@najdfresh.example,URGENT,"WHERE ARE THE DOCUMENTS FOR CONTAINER MSKU7731205 !!! WE NEED THEM TODAY",
+m04,16/11 08:31,phyto@quarantine.example,Phytosanitary certificate,"Phytosanitary certificate for NK-2411 attached. This certificate replaces the previous one, container number corrected.",phyto_2411_v2.pdf
+m05,16/11 08:40,agent@kurma-emas.example,halal?,"ezayak ya Ragab, el shehada el halal bta3et Malaysia gat walla lessa?",
+m06,16/11 08:52,ragab@nakhla.example,FW: FW: RE: certificates,"---------- Forwarded ---------- (4 signatures) ... Halal certificate attached for NK-2405.",halal_cert.pdf
+m07,16/11 09:05,purchasing@alsadu.example,موقف المستندات,"السادة نخلة للتمور، نرجو التكرم بإفادتنا بموقف المستندات الخاصة بالشحنة. وتفضلوا بقبول فائق الاحترام.",
+m08,16/11 09:12,hamed@nakhla.example,FW: Complaint,"Abeer pls handle. >> From Dattelhaus Nord: health certificate missing, customs will hold the goods, storage charges are yours.",
+m09,16/11 09:20,doaa@nakhla.example,from whatsapp,,IMG-20261116-WA0042.jpg
+m10,16/11 09:25,certificates@chamber.example,Certificate of origin,"Attached certificate of origin no. 77812 for your shipment NK2408.",scan001.pdf
+m11,16/11 09:40,docs@rhine-forwarding.example,status 2411 + 2414,"Good morning, can you give me the document status for 2411 and 2414 please",
+m12,16/11 09:58,import@haven-dried.example,Packing list wrong,"Dear Nakhla, packing list says 1,250 cartons, we ordered 1,200. Please send an amended invoice and packing list for PO-3390.",
+m13,16/11 10:05,certificates@chamber.example,Certificate of origin,"Certificate of origin no. 77840 for shipment NK-2401 attached.",scan002.pdf
+m14,16/11 10:20,agent@kurma-emas.example,halal body,"Which body issued your halal certificate? Our importer needs a recognised one.",
+m15,16/11 10:31,orders@alwaha.example,2408,"Salam, any update on documents for 2408? Thanks",
+m16,16/11 10:44,phyto@quarantine.example,شهادة الصحة النباتية,"مرفق شهادة الصحة النباتية رقم 55190 للرسالة NK-2416",phyto_55190.pdf
+m17,16/11 11:02,ops@sari-kurma.example,surabaya,"the Surabaya order docs ready? vessel closing Friday",
+m18,16/11 11:15,ragab@nakhla.example,note,"Health cert for Dattelhaus applied, expected Sunday",
+m19,16/11 11:30,news@blueline-shipping.example,Schedule update,"Rate increase on Red Sea services from 1 December, schedule attached.",schedule_dec.pdf
+m20,16/11 11:48,einkauf@dattelhaus.example,Supplier declaration,"Please sign our supplier declaration for December.",Lieferantenerklaerung.docx
