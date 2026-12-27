@@ -205,3 +205,4 @@ code{font-family:var(--mono);font-size:.92em}
  .hero-covers{order:-1;padding:16px 14px}
  .hero-covers img{width:40%;max-width:170px}
 }
+@media (max-width:440px){.site-header nav a[href$="#contents"]{display:none}}
