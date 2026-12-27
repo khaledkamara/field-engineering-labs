@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10: Agents With a Leash · Field Engineering</title>
+<meta name="description" content="Chapter 10 of Field Engineering: Reading can be wrong and still be caught. Acting in the customer&#x27;s name is different.">
+<link rel="canonical" href="https://khaledkamara.github.io/field-engineering-labs/chapters/ch10-agents-with-a-leash.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 10: Agents With a Leash · Field Engineering">
+<meta property="og:description" content="Chapter 10 of Field Engineering: Reading can be wrong and still be caught. Acting in the customer&#x27;s name is different.">
+<meta property="og:image" content="https://khaledkamara.github.io/field-engineering-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>Field Engineering</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/field-engineering-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part II: Shipping Inside the Customer · ClinicHub</p>
+<h1><span class="num">Chapter 10</span>Agents With a Leash</h1>
+<section class="hook"><p class="frame-label">The story</p><p>A hospital group asks for the system to book patients&#x27; follow-up appointments by itself. Before anything is booked, the people responsible want to see it fail, and want to know how to stop it at three in the morning.</p><blockquote><p>If this goes wrong at three in the morning, how do I stop it?</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><p class="label"><span>01</span>Why it matters</p><h2>Why a forward deployed engineer needs this</h2><p class="why">An agent is a model choosing tool calls in a loop, and its risk is set by what its tools can do. The chapter sorts actions by risk and reversibility, gives agents the least privilege, designs approvals people actually read, puts the rules in code instead of prompts, and covers untrusted text, audit logs, the off switch and red-teaming.</p></section>
+<section><p class="label"><span>02</span>What it covers</p><h2>What the chapter covers</h2><ul class="topics"><li>What makes an agent</li><li>Blast radius: sorting actions by risk and reversibility</li><li>Least privilege for agents</li><li>Approvals that people actually read</li><li>Rules in code, not in prompts</li><li>Untrusted text, and plans that code can check</li><li>Minimum necessary: patient data in agent systems</li><li>Audit logs and the off switch</li><li>Red-teaming and rolling out</li></ul><p class="rw"><span>Real-world story</span> The agent that deleted the database during a code freeze: Replit</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-10.4.png" alt="The agent on a leash" loading="lazy"><figcaption>Figure 10.4: The agent on a leash. One of the book's 130 diagrams.</figcaption></figure>
+<section><p class="label"><span>03</span>Practise it</p><h2>Do the work</h2><p>Workbook Chapter 10: Agents With a Leash has a learning plan, a customer pack printed in full, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 10.1</span> Size Nakhla&#x27;s leash</li><li><span class="lab-id">Lab 10.2</span> Rules in code</li><li><span class="lab-id">Lab 10.3</span> Data, not instructions</li><li><span class="lab-id">Lab 10.4</span> Shadow week and the approval clock <em>(stretch)</em></li><li><span class="lab-id">Lab 10.5</span> Your turn, Souqly <em>(stretch)</em></li></ol><h3>Starter code in the labs repository</h3><ul class="code-labs"><li><strong>Lab 10.2 Rules in code</strong>: An agent&#x27;s guard and its release job.<br><span class="langs"><a href="https://github.com/khaledkamara/field-engineering-labs/tree/main/C%23/Ch10-Lab10.2-Rules-In-Code">C#</a></span></li><li><strong>Lab 10.3 Data, not instructions</strong>: Flag instruction-like sentences.<br><span class="langs"><a href="https://github.com/khaledkamara/field-engineering-labs/tree/main/Python/Ch10-Lab10.3-Data-Not-Instructions">Python</a></span></li></ul></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="Field Engineering, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="Field Engineering: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole engagement in the book, then do the work yourself with the matching workbook chapter, its customer pack and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="ch09-prove-it-works.html"><small>Previous</small>Chapter 9 · Prove It Works</a><a class="next" href="project-2-the-referral-desk.html"><small>Next</small>Project 2 · The Referral Desk</a></nav></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>Field Engineering</strong> and <strong>Field Engineering: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/field-engineering-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>Rasikh AI, Anfoushi Freight, ClinicHub, the Masaken Authority, Nakhla Dates, their people and their numbers are invented for the book. The real-world stories are told from public sources.</p>
+</div></footer>
+</body>
+</html>

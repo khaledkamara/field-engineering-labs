@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbook preview: Lab 10.2 · Field Engineering</title>
+<meta name="description" content="A full lab from Field Engineering: The Workbook, Lab 10.2 Rules in code, with five self-test questions.">
+<link rel="canonical" href="https://khaledkamara.github.io/field-engineering-labs/preview/workbook-lab.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Workbook preview: Lab 10.2 · Field Engineering">
+<meta property="og:description" content="A full lab from Field Engineering: The Workbook, Lab 10.2 Rules in code, with five self-test questions.">
+<meta property="og:image" content="https://khaledkamara.github.io/field-engineering-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>Field Engineering</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html" aria-current="page">Workbook preview</a><a href="https://github.com/khaledkamara/field-engineering-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap reading workbook">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · <a href="../chapters/ch10-agents-with-a-leash.html">Chapter 10</a> · Workbook preview</p>
+<p class="kicker">Sample from the workbook · Workbook Chapter 10: Agents With a Leash</p>
+<h1><span class="num">Workbook preview</span>One lab and a few self-test questions</h1>
+<p>Every workbook chapter has a guide (a learning plan with times, tips, common mistakes and useful tables), five labs, model answers with a self-check rubric, a concept summary and a self-test. The engagement labs follow Nakhla Dates, an invented date-packing and export company, whose customer pack is printed in full in each chapter. Here is one complete lab from Chapter 10, which is about giving an AI system the power to act, and only as much of it as the customer can safely give.</p>
+<h2 class="sec">The labs in Workbook Chapter 10</h2>
+<ol class="labs"><li><span class="lab-id">Lab 10.1</span> Size Nakhla&#x27;s leash</li><li><span class="lab-id">Lab 10.2</span> Rules in code</li><li><span class="lab-id">Lab 10.3</span> Data, not instructions</li><li><span class="lab-id">Lab 10.4</span> Shadow week and the approval clock <em>(stretch)</em></li><li><span class="lab-id">Lab 10.5</span> Your turn, Souqly <em>(stretch)</em></li></ol>
+<p class="muted">Every lab ends with a decision note in your engagement journal: in Part II and after, four lines: the decision, why, what it costs, and when to revisit it.</p>
+<div class="lab-box prose"><h2 id="lab-10.2-rules-in-code">Lab 10.2: Rules in code</h2>
+<p><strong>Goal.</strong> Finish the guard that every inspection booking passes before it reaches the quarantine authority’s site, and the job that releases the agent’s unconfirmed bookings in time.</p>
+<p><strong>Time and level.</strong> 40 minutes. Core.</p>
+<p><strong>Scenario.</strong> Fady has written the skeleton of Edge’s inspection guard from your Lab 10.1 leash: the agent may book a slot itself, a clerk confirms it on the board, and any agent booking still unconfirmed 48 hours before its slot is released, which leaves a full day before the free cancellation ends. It is 09:00 on Sunday 12 September 2027. Eight booking requests are waiting; two of them are the same request sent twice, because the agent did not see the first answer. All times are Cairo local time, like the ERP views.</p>
+<pre class="csharp"><code>// Program.cs (.NET 8 console app). All times are Cairo local time.
+var now = new DateTime(2027, 9, 12, 9, 0, 0);
+var flags = new Dictionary&lt;string, bool&gt; { [&quot;inspection-agent&quot;] = true };
+
+var shipments = new Dictionary&lt;string, Shipment&gt;
+{
+    [&quot;NK-2731&quot;] = new(&quot;NK-2731&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 24, 18, 0, 0), true),
+    [&quot;NK-2732&quot;] = new(&quot;NK-2732&quot;, &quot;SIWA-B&quot;, new DateTime(2027, 9, 20, 16, 0, 0), true),
+    [&quot;NK-2733&quot;] = new(&quot;NK-2733&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 27, 15, 0, 0), true),
+    [&quot;NK-2735&quot;] = new(&quot;NK-2735&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 28, 12, 0, 0), true),
+};
+
+var bookings = new List&lt;Booking&gt;
+{
+    new(&quot;B-101&quot;, &quot;NK-2732&quot;, &quot;SIWA-B&quot;, new DateTime(2027, 9, 14, 8, 0, 0),  ByAgent: true,  Confirmed: false),
+    new(&quot;B-102&quot;, &quot;NK-2721&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 16, 8, 0, 0),  ByAgent: true,  Confirmed: true),
+    new(&quot;B-103&quot;, &quot;NK-2722&quot;, &quot;SIWA-B&quot;, new DateTime(2027, 9, 16, 12, 0, 0), ByAgent: true,  Confirmed: false),
+    new(&quot;B-104&quot;, &quot;NK-2723&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 16, 14, 0, 0), ByAgent: true,  Confirmed: false),
+    new(&quot;B-105&quot;, &quot;NK-2719&quot;, &quot;SIWA-B&quot;, new DateTime(2027, 9, 16, 8, 0, 0),  ByAgent: false, Confirmed: true),
+};
+
+BookingRequest[] requests =
+[
+    new(&quot;NK-2731&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 16, 10, 0, 0)),
+    new(&quot;NK-2731&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 16, 10, 0, 0)),   // the same request again
+    new(&quot;NK-2732&quot;, &quot;SIWA-B&quot;, new DateTime(2027, 9, 15, 10, 0, 0)),
+    new(&quot;NK-2733&quot;, &quot;SIWA-B&quot;, new DateTime(2027, 9, 19, 10, 0, 0)),
+    new(&quot;NK-2733&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 13, 10, 0, 0)),
+    new(&quot;NK-2733&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 25, 10, 0, 0)),
+    new(&quot;NK-2735&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 16, 12, 0, 0)),
+    new(&quot;NK-2799&quot;, &quot;SIWA-A&quot;, new DateTime(2027, 9, 17, 10, 0, 0)),
+];
+
+var guard = new InspectionGuard(shipments, bookings, flags);
+var made = 0;
+foreach (var r in requests)
+{
+    var result = guard.Check(r, now);
+    if (result.Kind == &quot;Allow&quot;)
+        bookings.Add(new Booking($&quot;A-{++made}&quot;, r.ShipmentRef, r.House, r.SlotStart, true, false));
+    Console.WriteLine($&quot;{r.ShipmentRef} {r.SlotStart:yyyy-MM-dd HH:mm} {r.House}: {result}&quot;);
+}
+foreach (var b in guard.DueForRelease(now))
+    Console.WriteLine($&quot;Release {b.Id} ({b.ShipmentRef}, {b.SlotStart:yyyy-MM-dd HH:mm}): &quot; +
+                      &quot;not confirmed by a clerk 48 hours before the slot&quot;);
+
+public sealed record Shipment(string Ref, string House, DateTime CutOff, bool IsOpen);
+public sealed record Booking(string Id, string ShipmentRef, string House, DateTime SlotStart,
+    bool ByAgent, bool Confirmed, bool Active = true);
+public sealed record BookingRequest(string ShipmentRef, string House, DateTime SlotStart);
+
+public sealed record GuardResult(string Kind, string Reason = &quot;&quot;)
+{
+    public static GuardResult Allow() =&gt; new(&quot;Allow&quot;);
+    public static GuardResult Existing(string id) =&gt; new(&quot;Existing&quot;, id);
+    public static GuardResult Deny(string reason) =&gt; new(&quot;Deny&quot;, reason);
+    public override string ToString() =&gt; Reason == &quot;&quot; ? Kind : $&quot;{Kind}: {Reason}&quot;;
+}
+
+public sealed class InspectionGuard(
+    IReadOnlyDictionary&lt;string, Shipment&gt; shipments,
+    List&lt;Booking&gt; bookings,
+    IReadOnlyDictionary&lt;string, bool&gt; flags)
+{
+    public const int AgentDailyLimit = 4;   // the authority allows 6 per exporter per day
+    static readonly TimeSpan MinLead = TimeSpan.FromHours(72);
+    static readonly TimeSpan CutOffMargin = TimeSpan.FromDays(3);
+    static readonly TimeSpan ConfirmBy = TimeSpan.FromHours(48);
+
+    public GuardResult Check(BookingRequest req, DateTime now)
+    {
+        if (!flags.GetValueOrDefault(&quot;inspection-agent&quot;))
+            return GuardResult.Deny(&quot;agent switched off&quot;);
+        if (!shipments.TryGetValue(req.ShipmentRef, out var s) || !s.IsOpen)
+            return GuardResult.Deny(&quot;shipment not found or not open&quot;);
+
+        // One active booking per shipment: the shipment is the idempotency key.
+        var active = bookings.FirstOrDefault(b =&gt; b.Active &amp;&amp; b.ShipmentRef == req.ShipmentRef);
+        if (active is not null)
+            return active.SlotStart == req.SlotStart &amp;&amp; active.House == req.House
+                ? GuardResult.Existing(active.Id)
+                : GuardResult.Deny($&quot;shipment already has an active booking ({active.Id})&quot;);
+
+        // TODO: the packing house must be the one in the ERP
+        // TODO: the slot must start at least 72 hours from now
+        // TODO: the inspection must be at least 3 days before the vessel cut-off
+        // TODO: at most 4 active agent bookings at Siwa on the slot&#39;s day
+
+        return GuardResult.Allow();
+    }
+
+    // TODO: agent bookings, still active and unconfirmed, whose slot starts within 48 hours
+    public IEnumerable&lt;Booking&gt; DueForRelease(DateTime now) =&gt; Enumerable.Empty&lt;Booking&gt;();
+}</code></pre>
+<p><strong>Steps.</strong></p>
+<ol type="1">
+<li>Create a console project with <code>dotnet new console</code>, replace <em>Program.cs</em> with the starter, and run it. Note which requests the starter allows.</li>
+<li>Finish the four TODO checks in <code>Check</code>, in the order shown, with a clear reason for each refusal.</li>
+<li>Finish <code>DueForRelease</code>.</li>
+<li>Run it again and compare with the expected result below.</li>
+<li>Set the flag to <code>false</code>, run once more, and say what still happens and what must still happen.</li>
+<li>Write two sentences on why the shipment, and not a random request id, is the idempotency key here.</li>
+</ol>
+<p><strong>Expected result.</strong> The starter allows requests 4 and 7, refuses 5 and 6 for the wrong reason (the booking it wrongly made for request 4), and releases nothing. The finished guard allows request 1, returns the existing booking for request 2, refuses the other six with six different reasons, and releases B-101.</p>
+<p><strong>Decision note.</strong> The limits in the guard and why each number is what it is. Four lines.</p>
+</div>
+<p class="langs-line"><strong>Do it in code:</strong> the starter project for this lab is in the labs repository, in <a href="https://github.com/khaledkamara/field-engineering-labs/tree/main/C%23/Ch10-Lab10.2-Rules-In-Code">C#</a>. It runs as printed, and shows what the starter allows before you finish the guard.</p>
+<h2 class="sec">Five questions from the Chapter 10 self-test</h2>
+<p>The full self-test has twelve questions. The answers, with the reasoning, are in the workbook.</p>
+<div class="prose selftest"><ol type="1">
+<li>What makes a system an agent in this book’s sense?</li>
+<li>A tool holds a slot for 30 minutes; the hold expires unless someone confirms it. Which tier is it?
+<ol type="a">
+<li>Read</li>
+<li>Prepare</li>
+<li>Confirm</li>
+<li>Not given</li>
+</ol></li>
+<li>Which approval design is best?
+<ol type="a">
+<li>An approval for every tool call, with its name and arguments</li>
+<li>One screen per case showing the result, with the evidence beside each claim</li>
+<li>One approval each evening for all of the day’s plans together</li>
+<li>A screen that says “patient matched: yes” and one button</li>
+</ol></li>
+<li>What is the worst-case test, and what does it tell you about rules written in a prompt?</li>
+<li>Which is the best off switch for an agent?
+<ol type="a">
+<li>The vendor’s engineer redeploys the system without the agent</li>
+<li>A sentence in the prompt telling the agent to stop when asked</li>
+<li>A flag owned by the customer’s operations that removes the agent’s tools, makes the guard refuse, and leaves the rest working</li>
+<li>Shutting down the server the agent runs on</li>
+</ol></li>
+</ol>
+</div>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="Field Engineering, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="Field Engineering: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole engagement in the book, then do the work yourself with the matching workbook chapter, its customer pack and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>Field Engineering</strong> and <strong>Field Engineering: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/field-engineering-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>Rasikh AI, Anfoushi Freight, ClinicHub, the Masaken Authority, Nakhla Dates, their people and their numbers are invented for the book. The real-world stories are told from public sources.</p>
+</div></footer>
+</body>
+</html>

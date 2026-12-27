@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6: The Data Is Lying · Field Engineering</title>
+<meta name="description" content="Chapter 6 of Field Engineering: The first numbers come from an export, and the export is wrong in ways nobody at the customer knows.">
+<link rel="canonical" href="https://khaledkamara.github.io/field-engineering-labs/chapters/ch06-the-data-is-lying.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 6: The Data Is Lying · Field Engineering">
+<meta property="og:description" content="Chapter 6 of Field Engineering: The first numbers come from an export, and the export is wrong in ways nobody at the customer knows.">
+<meta property="og:image" content="https://khaledkamara.github.io/field-engineering-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>Field Engineering</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/field-engineering-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part II: Shipping Inside the Customer · ClinicHub</p>
+<h1><span class="num">Chapter 6</span>The Data Is Lying</h1>
+<section class="hook"><p class="frame-label">The story</p><p>At ClinicHub, the first baseline comes out cleanly and is wrong: a column named for when a letter arrived never recorded that, and the people who do the work were not asked before the number went out.</p><blockquote><p>The urgent ones wait in the pile with the rest. And some people never get booked, and nobody notices, because nobody is counting.</p><cite>Sameh, the desk&#x27;s senior coordinator, in the book</cite></blockquote></section>
+<section><p class="label"><span>01</span>Why it matters</p><h2>Why a forward deployed engineer needs this</h2><p class="why">Every number you report and every model you build rests on the customer&#x27;s data. Profiling, lineage, clocks and time zones, dates that can be read two ways, duplicates and data contracts are how a forward deployed engineer finds out what the data really says before anyone builds on it.</p></section>
+<section><p class="label"><span>02</span>What it covers</p><h2>What the chapter covers</h2><ul class="topics"><li>Profile before you trust</li><li>Lineage: where each field comes from</li><li>Time: timestamps, clocks and time zones</li><li>Dates that can be read two ways</li><li>Identity and duplicates</li><li>Clean at the source, or in your copy</li><li>Small pipelines you can run again</li><li>Data contracts</li><li>Sensitive data inside the customer&#x27;s environment</li></ul><p class="rw"><span>Real-world story</span> The file in the wrong units: Mars Climate Orbiter</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-6.3.png" alt="Lineage. Where each field in the baseline comes from" loading="lazy"><figcaption>Figure 6.3: Lineage. Where each field in the baseline comes from. One of the book's 130 diagrams.</figcaption></figure>
+<section><p class="label"><span>03</span>Practise it</p><h2>Do the work</h2><p>Workbook Chapter 6: The Data Is Lying has a learning plan, a customer pack printed in full, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 6.1</span> One number per buyer</li><li><span class="lab-id">Lab 6.2</span> Read it both ways</li><li><span class="lab-id">Lab 6.3</span> Count every row</li><li><span class="lab-id">Lab 6.4</span> The first Monday it stopped <em>(stretch)</em></li><li><span class="lab-id">Lab 6.5</span> Your turn, Souqly <em>(stretch)</em></li></ol><h3>Starter code in the labs repository</h3><ul class="code-labs"><li><strong>Lab 6.2 Read it both ways</strong>: Clocks to UTC, typed dates without guessing.<br><span class="langs"><a href="https://github.com/khaledkamara/field-engineering-labs/tree/main/Python/Ch06-Lab6.2-Read-It-Both-Ways">Python</a></span></li><li><strong>Lab 6.3 Count every row</strong>: A pipeline step that loses nothing.<br><span class="langs"><a href="https://github.com/khaledkamara/field-engineering-labs/tree/main/C%23/Ch06-Lab6.3-Count-Every-Row">C#</a></span></li></ul></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="Field Engineering, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="Field Engineering: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole engagement in the book, then do the work yourself with the matching workbook chapter, its customer pack and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="project-1-the-anfoushi-pilot.html"><small>Previous</small>Project 1 · The Anfoushi Pilot</a><a class="next" href="ch07-wiring-into-everything.html"><small>Next</small>Chapter 7 · Wiring Into Everything</a></nav></article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>Field Engineering</strong> and <strong>Field Engineering: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/field-engineering-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>Rasikh AI, Anfoushi Freight, ClinicHub, the Masaken Authority, Nakhla Dates, their people and their numbers are invented for the book. The real-world stories are told from public sources.</p>
+</div></footer>
+</body>
+</html>
