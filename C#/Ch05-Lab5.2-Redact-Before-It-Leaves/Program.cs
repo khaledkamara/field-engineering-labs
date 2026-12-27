@@ -32,7 +32,7 @@ public sealed class Redactor(IEnumerable<string> knownNames)
         var parts = names.OrderByDescending(n => n.Length).Select(Regex.Escape).ToArray();
         if (parts.Length > 0)
             rules.Add(("NAME", new Regex(@"\b(?:" + string.Join("|", parts) + @")\b", RegexOptions.IgnoreCase)));
-        rules.Add(("SHIPMENT", new Regex(@"\bNK-\d{4}-\d{4}\b")));
+        rules.Add(("SHIPMENT", new Regex(@"\bNK-\d{4}\b")));
         // TODO: CONTAINER (four letters, the last U, J or Z, then seven digits, spaces allowed)
         // TODO: AMOUNT (a currency before or after the number)
         // TODO: PHONE (+62 or 0062 style, and Egyptian mobiles 010, 011, 012, 015)
