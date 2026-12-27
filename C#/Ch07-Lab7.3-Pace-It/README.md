@@ -14,8 +14,8 @@ dotnet run      # throws until you set the limiter and finish PacedPartner; then
 | `PacedPartner.cs` | The skeleton. Yours: `SendAsync`, `MayPass` and `Backoff`. |
 | `Program.cs` | The fake gateway and 90 pulls. Yours: Delta Line's limiter and window (step 3). |
 
-The workbook prints Fady's helper as a bare method; here it sits in a class so the project builds. A console
-project needs the `System.Threading.RateLimiting` package for `RateLimiter`; it is already referenced here.
+The workbook prints Fady's helper as a bare method; here it sits in a class so the project builds. The
+`System.Threading.RateLimiting` package that the skeleton needs is already referenced here.
 
 1. Write the email to Mr. Khalil first.
 2. List what is wrong with Fady's helper and poller.
